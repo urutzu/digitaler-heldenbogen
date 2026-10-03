@@ -41,11 +41,7 @@
                     </#if>
                     <#list ["dauer", "kosten", "wirkung", "kommentar"] as what>
                         <#if r[what]?has_content>
-                            <#if what == "kosten" && r.istBereich("Liturgie")>
-                                <span class="zauber-info" data-title="Karmapunkte-Kosten"><span class="zauber-info-header">KaP</span>${r[what]}</span>
-                            <#else>
-                                <span class="zauber-info" data-title="${tooltips[what]}"><span class="zauber-info-header">${short.eigenschaft(what)}</span>${r[what]}</span>
-                            </#if>
+                            <span class="zauber-info" data-title="${tooltips[what]}"><span class="zauber-info-header">${short.eigenschaft(what)}</span>${r[what]}</span>
                         </#if>
                     </#list>
                 </span>

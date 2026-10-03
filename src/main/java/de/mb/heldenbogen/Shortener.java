@@ -61,9 +61,9 @@ public class Shortener {
         shortNames.put("zauberdauer", "ZD");
         shortNames.put("wirkungsdauer", "WD");
         shortNames.put("reichweite", "RW");
-        shortNames.put("kosten", "Asp");
+        shortNames.put("kosten", "K");
         shortNames.put("anmerkung", "");
-        shortNames.put("kontrollwert", "K");
+        shortNames.put("kontrollwert", "KW");
         shortNames.put("dauer", "RD");
         shortNames.put("wirkung", "");
         shortNames.put("kommentar", "");
