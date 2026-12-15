@@ -69,7 +69,10 @@ public class PictureScaler {
         }
     }
 
-    public File resolve(String path) throws IOException {
+    public File resolve(String path) {
+        File remote = resolveRemotePortrait(path);
+        if (remote != null && remote.exists()) return remote;
+
         File f = new File(path);
         if (f.exists() && f.isFile()) return f;
 
@@ -80,6 +83,17 @@ public class PictureScaler {
         if (f3.exists() && f3.isFile()) return f3;
 
         return f;
+    }
+
+    private File resolveRemotePortrait(String path) {
+        try {
+            Class<?> storageClass = Class.forName("helden.model.PortraitStorage");
+            Object storage = storageClass.getField("instance").get(null);
+            return (File) storageClass.getMethod("getPortraitFileSwingSafe", String.class)
+                    .invoke(storage, path);
+        } catch (ReflectiveOperationException ignored) {
+            return null;
+        }
     }
 
     private byte[] rescale(File f) throws IOException {
