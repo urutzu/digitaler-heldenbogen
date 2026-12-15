@@ -29,6 +29,7 @@ public class Zauber {
     public String kontrollwert;
     public String mr;
     public boolean leittalent;
+    public String zauberkommentar;
 
     public Zauber(String nameMitVariante) {
         this.nameMitVariante = nameMitVariante;

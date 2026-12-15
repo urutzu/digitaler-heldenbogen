@@ -67,7 +67,7 @@ public class HeldExtractor {
         held.kampfset = held.kampfSets.stream().filter(ks -> ks.inBenutzung && ks.trefferzonenModell).findFirst()
             .orElse(held.kampfSets.stream().filter(ks -> ks.trefferzonenModell).findFirst().orElse(new KampfSet()));
         NodeList ereignisse = getFirstElementByTagName(xml.getDocumentElement(), "ereignisse").getElementsByTagName("date");
-        held.lastEreignisDate = ereignisse.item(ereignisse.getLength() - 1).getTextContent();
+        held.lastEreignisDate = ereignisse.getLength() > 0 ? ereignisse.item(ereignisse.getLength() - 1).getTextContent() : "";
 
         NodeList talentNodes = getFirstElementByTagName(xml.getDocumentElement(), "talentliste").getElementsByTagName("talent");
         for (int i = 0; i < talentNodes.getLength(); i++) {
@@ -450,6 +450,7 @@ public class HeldExtractor {
         z.kontrollwert = getTextContentByTagName(element, "kontrollwert");
         z.mr = getTextContentByTagName(element, "mr");
         z.leittalent = Boolean.parseBoolean(getTextContentByTagName(element, "leittalent"));
+        z.zauberkommentar = getTextContentByTagName(element, "zauberkommentar");
         return z;
     }
 

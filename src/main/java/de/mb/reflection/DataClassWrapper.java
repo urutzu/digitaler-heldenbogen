@@ -25,4 +25,9 @@ public class DataClassWrapper {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public String toString() {
+        return "DataClassWrapper<" + String.join(", ", gettersAndSetters.keySet()) + ">";
+    }
 }

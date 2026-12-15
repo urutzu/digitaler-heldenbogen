@@ -18,7 +18,7 @@
                         <strong class="talent-wert">TaW</strong>
                     </#if>
                     <#list talentGruppe.talente as t>
-                        <span class="talent-name ${t.getClasses()}" <#if t.getName() != t.getTooltip()>data-title="${t.getTooltip()}"</#if>>
+                        <span class="talent-name abbrev-parent ${t.getClasses()}" <#if t.getName() != t.getTooltip()>data-title="${t.getTooltip()}"</#if>>
                             <#if t.getName() != t.getShortName()><span data-toggle="abbrev" data-text="${t.getShortName()}"></#if>
                                 ${t.getName()}
                             <#if t.getName() != t.getShortName()></span></#if>

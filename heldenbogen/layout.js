@@ -338,7 +338,8 @@ function splitWesenBogen() {
 
 function applyAbbreviations(container) {
     container.querySelectorAll('[data-toggle="abbrev"]').forEach(el => {
-        if (el.offsetHeight > remToPixels(1.5)) {
+        let elParent = el.closest('.abbrev-parent') ?? el;
+        if (elParent.offsetHeight > remToPixels(1.5)) {
             if (el.dataset.text) {
                 el.innerText = el.dataset.text;
             }
