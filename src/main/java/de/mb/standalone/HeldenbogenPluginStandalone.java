@@ -7,7 +7,9 @@ import de.mb.heldenbogen.HeldenbogenPlugin;
 public class HeldenbogenPluginStandalone extends CombiXmlPlugin {
     public HeldenbogenPluginStandalone() {
         super("Digitale Heldenbögen", new HeldenbogenPlugin(), new AutoExportPlugin());
-        new UpdaterThread(new HeldenbogenUpdater()).start();
+        if (System.getenv("HELDENSOFTWARE_DISABLE_UPDATER") == null) {
+            new UpdaterThread(new HeldenbogenUpdater()).start();
+        }
     }
 
     public static class HeldenbogenUpdater extends StandalonePluginUpdater {

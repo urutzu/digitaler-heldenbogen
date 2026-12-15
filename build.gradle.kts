@@ -39,6 +39,7 @@ sourceSets.main {
         include("de/mb/heldensoftware/HeldChangeListeners.java")
         include("de/mb/*.java")
         include("de/mb/standalone/**")
+        include("autoUpdater/DownloaderPatched.java")
         include("patches/deps/**")
         exclude("de/mb/heldenbogen/HeldenbogenManualExporter.java")  // this is just a test class
         exclude("de/mb/heldenbogen/HeldenbogenPluginIntegrated.java")  // this is just a test class
@@ -162,28 +163,25 @@ repositories {
 
 dependencies {
     // https://mvnrepository.com/artifact/org.freemarker/freemarker
-    implementation("org.freemarker:freemarker:2.3.34")
+    implementation("org.freemarker:freemarker:2.3.35")
     // https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java
-    implementation("org.seleniumhq.selenium:selenium-java:4.46.0")
-    inpath("org.seleniumhq.selenium:selenium-api:4.46.0")
+    implementation("org.seleniumhq.selenium:selenium-java:4.54.0")
+    inpath("org.seleniumhq.selenium:selenium-api:4.48.0")
     // inpath("org.seleniumhq.selenium:selenium-java:4.46.0")
 
     // https://mvnrepository.com/artifact/org.apache.xmlgraphics/fop
-    implementation("org.apache.xmlgraphics:fop-core:2.11")
+    implementation("org.apache.xmlgraphics:fop-core:2.12")
 
     // Jackson
-    implementation("com.fasterxml.jackson.core:jackson-core:2.22.1")
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.22.1")
+    implementation("com.fasterxml.jackson.core:jackson-core:2.23.0")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0")
 
     // Helden-Software and plugins
     if (isStandalone) {
         compileOnly(urlFile("https://www.helden-software.de/down/hs5/050600/helden.jar", "helden5"))
         implementation(urlFile("https://mk-bauer.de/helden-software/dl.php?pw=autoUpdater", "autoupdater"))
         compileOnly(
-            urlZip(
-                "https://github.com/MarkusBauer/helden-software-loader/releases/download/v1.9.2/helden-software-loader-1.9.2-release.zip",
-                "CustomEntryLoader"
-            )
+            urlFile("https://mk-bauer.de/helden-software/dl.php?pw=customentryloader", "CustomEntryLoader")
         )
     } else {
         compileOnly(downloadedJar("helden5"))
@@ -192,8 +190,8 @@ dependencies {
     }
 
     // https://mvnrepository.com/artifact/org.aspectj/aspectjrt
-    implementation("org.aspectj:aspectjrt:1.9.25.1")
+    implementation("org.aspectj:aspectjrt:1.9.27")
     // https://mvnrepository.com/artifact/org.aspectj/aspectjweaver
-    implementation("org.aspectj:aspectjweaver:1.9.25.1")
+    implementation("org.aspectj:aspectjweaver:1.9.27")
 }
 
