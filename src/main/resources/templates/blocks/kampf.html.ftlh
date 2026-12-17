@@ -1,7 +1,7 @@
 <#macro eigenschaften>
     <div class="block kampf-eigenschaften-block">
         <div class="eigenschaft" data-title="Lebensenergie"><span class="eigenschaft-name">LeP</span> ${held.getEigenschaft("Lebensenergie")}</div>
-        <div class="eigenschaft" data-title="Ausdauer"><span class="eigenschaft-name">AuP</span> ${held.getEigenschaft("Ausdauer")}</div>
+        <!-- <div class="eigenschaft" data-title="Ausdauer"><span class="eigenschaft-name">AuP</span> ${held.getEigenschaft("Ausdauer")}</div> -->
         <#if renderer.showEigenschaft("Astralenergie")>
             <div class="eigenschaft" data-title="Astralenergie">
                 <span class="eigenschaft-name">AsP</span>
